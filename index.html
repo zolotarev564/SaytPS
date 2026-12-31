@@ -1,19 +1,1185 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Психолог Елена Морозова — Путь к гармонии начинается здесь</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Психолог Елена Морозова — Путь к гармонии начинается здесь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B6F4E',
+            'primary-light': '#C4A882',
+            'primary-dark': '#5C4A34',
+            accent: '#D4A574',
+            cream: '#FDF8F3',
+            'cream-dark': '#F5EDE4',
+            text: '#2D2A26',
+            'text-light': '#6B6560',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2D2A26;
+      background-color: #FDF8F3;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FDF8F3; }
+    ::-webkit-scrollbar-thumb { background: #C4A882; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8B6F4E; }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(10px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 111, 78, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 111, 78, 0.6); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes scrollDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(12px); opacity: 0; }
+    }
+    @keyframes slideInModal {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-reverse { animation: float-reverse 4s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #8B6F4E, #D4A574, #8B6F4E);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal-scale.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Button effects */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 111, 78, 0.4);
+    }
+
+    /* Calendar */
+    .calendar-day {
+      transition: all 0.2s ease;
+    }
+    .calendar-day:hover:not(.disabled) {
+      transform: scale(1.1);
+      background-color: #8B6F4E;
+      color: white;
+    }
+    .calendar-day.selected {
+      background-color: #8B6F4E;
+      color: white;
+      transform: scale(1.05);
+    }
+    .calendar-day.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Service card */
+    .service-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(139, 111, 78, 0.15);
+    }
+
+    /* Review card */
+    .review-card {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #8B6F4E;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Modal */
+    .modal-overlay {
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+      animation: slideInModal 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Letter grid item */
+    .letter-item {
+      transition: all 0.2s ease;
+    }
+    .letter-item:hover {
+      transform: scale(1.05);
+      background-color: rgba(139, 111, 78, 0.05);
+    }
+
+    /* Parallax hero */
+    .hero-parallax {
+      transition: transform 0.1s linear;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    /* Progress bar in modal */
+    .progress-step {
+      transition: all 0.3s ease;
+    }
+
+    /* Time slot */
+    .time-slot {
+      transition: all 0.2s ease;
+    }
+    .time-slot:hover {
+      transform: scale(1.05);
+    }
+    .time-slot.selected {
+      background-color: #8B6F4E;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(139, 111, 78, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(253,248,243,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(139,111,78,0.1);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <div class="font-serif text-2xl font-bold text-primary cursor-pointer" onclick="scrollToSection('hero')">
+          Елена Морозова
+        </div>
+        <!-- Desktop menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <button onclick="scrollToSection('about')" class="nav-link text-text font-medium hover:text-primary transition-colors">Обо мне</button>
+          <button onclick="scrollToSection('services')" class="nav-link text-text font-medium hover:text-primary transition-colors">Услуги</button>
+          <button onclick="scrollToSection('reviews')" class="nav-link text-text font-medium hover:text-primary transition-colors">Отзывы</button>
+          <button onclick="openBooking()" class="btn-primary bg-primary text-white px-6 py-2.5 rounded-full font-medium shadow-lg">
+            Записаться
+          </button>
+        </div>
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-primary">
+          <i id="menuIcon" class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu md:hidden bg-white/95 border-t border-primary/10">
+      <div class="px-4 py-4 space-y-3">
+        <button onclick="scrollToSection('about'); toggleMobileMenu();" class="block w-full text-left py-2 text-text font-medium hover:text-primary">Обо мне</button>
+        <button onclick="scrollToSection('services'); toggleMobileMenu();" class="block w-full text-left py-2 text-text font-medium hover:text-primary">Услуги</button>
+        <button onclick="scrollToSection('reviews'); toggleMobileMenu();" class="block w-full text-left py-2 text-text font-medium hover:text-primary">Отзывы</button>
+        <button onclick="openBooking(); toggleMobileMenu();" class="w-full bg-primary text-white py-3 rounded-full font-medium">Записаться</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Background shapes -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-shape w-96 h-96 bg-primary-light" style="top: 5rem; left: -12rem;"></div>
+      <div class="bg-shape w-80 h-80 bg-accent" style="bottom: 5rem; right: -10rem;"></div>
+      <div class="bg-shape w-64 h-64 bg-primary" style="top: 50%; left: 33%;"></div>
+    </div>
+
+    <div id="heroContent" class="hero-parallax relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left content -->
+        <div class="order-2 lg:order-1">
+          <!-- Promo badge -->
+          <div class="inline-flex items-center gap-2 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-full px-4 py-2 mb-6" style="animation: fadeInLeft 0.8s ease 0.3s both;">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-primary">🎁 Первая сессия со скидкой 30%</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6" style="animation: fadeInUp 0.8s ease 0.5s both;">
+            <span class="text-gradient">Верните себе</span><br>
+            <span class="text-text">радость жизни</span><br>
+            <span class="text-gradient">уже сегодня</span>
+          </h1>
+
+          <p class="text-text-light text-lg mb-8 max-w-lg leading-relaxed" style="animation: fadeInUp 0.8s ease 0.7s both;">
+            Помогу справиться с тревогой, выгоранием и кризисами в отношениях.
+            Более 2000 клиентов уже нашли свой путь к гармонии.
+            Начните изменения — запишитесь на первую бесплатную диагностику.
+          </p>
+
+          <div class="flex flex-wrap gap-4" style="animation: fadeInUp 0.8s ease 0.9s both;">
+            <button onclick="openBooking()" class="btn-primary animate-pulse-glow bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-4 rounded-full text-lg font-semibold shadow-xl">
+              <i class="fas fa-calendar-check mr-2"></i>
+              Записаться бесплатно
+            </button>
+            <button onclick="scrollToSection('about')" class="border-2 border-primary text-primary px-8 py-4 rounded-full text-lg font-semibold hover:bg-primary hover:text-white transition-all duration-300">
+              Узнать больше
+            </button>
+          </div>
+
+          <!-- Trust indicators -->
+          <div class="flex items-center gap-6 mt-8 pt-8 border-t border-primary/10" style="animation: fadeInUp 0.8s ease 1.2s both;">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full bg-rose-300 border-2 border-white flex items-center justify-center text-xs font-bold text-white">А</div>
+              <div class="w-8 h-8 rounded-full bg-blue-300 border-2 border-white flex items-center justify-center text-xs font-bold text-white">М</div>
+              <div class="w-8 h-8 rounded-full bg-green-300 border-2 border-white flex items-center justify-center text-xs font-bold text-white">О</div>
+              <div class="w-8 h-8 rounded-full bg-amber-300 border-2 border-white flex items-center justify-center text-xs font-bold text-white">Д</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1">
+                <i class="fas fa-star text-amber-400 text-sm"></i>
+                <i class="fas fa-star text-amber-400 text-sm"></i>
+                <i class="fas fa-star text-amber-400 text-sm"></i>
+                <i class="fas fa-star text-amber-400 text-sm"></i>
+                <i class="fas fa-star text-amber-400 text-sm"></i>
+              </div>
+              <p class="text-sm text-text-light">2000+ довольных клиентов</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right - Expert photo -->
+        <div class="order-1 lg:order-2 relative" style="animation: scaleIn 1s ease 0.5s both;">
+          <div class="relative animate-float">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl rotate-3 scale-105"></div>
+            <img
+              src="https://image.qwenlm.ai/generated-images/bc14f934-bebc-470e-b49d-509d2ff7ac3a/_result.png"
+              alt="Психолог Елена Морозова"
+              class="relative rounded-3xl shadow-2xl w-full max-w-md mx-auto object-cover"
+              style="aspect-ratio: 4/5;"
+              onerror="this.src='data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'500\' viewBox=\'0 0 400 500\'><defs><linearGradient id=\'bg\' x1=\'0%25\' y1=\'0%25\' x2=\'100%25\' y2=\'100%25\'><stop offset=\'0%25\' style=\'stop-color:%23F5EDE4\'/><stop offset=\'100%25\' style=\'stop-color:%23C4A882\'/></linearGradient></defs><rect fill=\'url(%23bg)\' width=\'400\' height=\'500\' rx=\'24\'/><circle cx=\'200\' cy=\'170\' r=\'70\' fill=\'%238B6F4E\' opacity=\'0.3\'/><ellipse cx=\'200\' cy=\'340\' rx=\'90\' ry=\'110\' fill=\'%238B6F4E\' opacity=\'0.2\'/><text x=\'200\' y=\'460\' text-anchor=\'middle\' fill=\'%235C4A34\' font-size=\'18\' font-family=\'serif\' font-weight=\'bold\'>Елена Морозова</text><text x=\'200\' y=\'490\' text-anchor=\'middle\' fill=\'%238B6F4E\' font-size=\'13\'>Психолог • 12 лет опыта</text></svg>')"
+            />
+            <!-- Floating badge 1 -->
+            <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 animate-float-reverse">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                  <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-text">12 лет опыта</p>
+                  <p class="text-sm text-text-light">Сертифицированный специалист</p>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badge 2 -->
+            <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 animate-float" style="animation-delay: 1s;">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">⭐</span>
+                <div>
+                  <p class="font-bold text-text text-sm">4.9 / 5.0</p>
+                  <p class="text-xs text-text-light">Средняя оценка</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+      <div class="w-6 h-10 border-2 border-primary/30 rounded-full flex items-start justify-center p-1">
+        <div class="w-1.5 h-3 bg-primary rounded-full" style="animation: scrollDown 2s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-20 lg:py-32 relative">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-shape w-72 h-72 bg-accent" style="top: 0; right: 0;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium text-sm uppercase tracking-wider">Обо мне</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-text">
+          Ваш путь к <span class="text-gradient">внутренней гармонии</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left - Credentials -->
+        <div class="reveal-left relative">
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl -rotate-2"></div>
+            <div class="relative bg-white rounded-3xl p-8 shadow-xl">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white text-2xl font-serif font-bold">ЕМ</div>
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-text">Елена Морозова</h3>
+                  <p class="text-text-light">Клинический психолог, психотерапевт</p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start gap-3 credential-item">
+                  <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fas fa-graduation-cap text-primary text-sm"></i>
+                  </div>
+                  <p class="text-text-light leading-relaxed">МГУ, факультет психологии (диплом с отличием)</p>
+                </div>
+                <div class="flex items-start gap-3 credential-item">
+                  <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fas fa-certificate text-primary text-sm"></i>
+                  </div>
+                  <p class="text-text-light leading-relaxed">Сертификат КПТ (Институт Бека, США)</p>
+                </div>
+                <div class="flex items-start gap-3 credential-item">
+                  <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fas fa-book text-primary text-sm"></i>
+                  </div>
+                  <p class="text-text-light leading-relaxed">Автор методики «Путь к себе»</p>
+                </div>
+                <div class="flex items-start gap-3 credential-item">
+                  <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fas fa-users text-primary text-sm"></i>
+                  </div>
+                  <p class="text-text-light leading-relaxed">Член Российского психологического общества</p>
+                </div>
+                <div class="flex items-start gap-3 credential-item">
+                  <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fas fa-award text-primary text-sm"></i>
+                  </div>
+                  <p class="text-text-light leading-relaxed">Лучший психолог года 2023 (Премия «Здоровье»)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right - Story -->
+        <div class="reveal-right">
+          <h3 class="font-serif text-2xl font-bold text-text mb-6">Почему клиенты выбирают именно меня?</h3>
+          <div class="space-y-4 text-text-light leading-relaxed">
+            <p>За 12 лет практики я помогла более чем 2000 людям обрести внутреннюю гармонию. Мой подход — это сочетание доказательной когнитивно-поведенческой терапии и глубокого эмпатического слушания.</p>
+            <p>Я не даю пустых советов. Мы вместе разбираемся в корнях вашей проблемы и находим <strong class="text-text">персональное решение, которое работает именно для вас</strong>.</p>
+            <p>Каждая сессия — это безопасное пространство, где вы можете быть собой. Без осуждения, без давления. Только поддержка и профессиональная помощь.</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 gap-4 mt-8">
+            <div class="bg-white rounded-2xl p-4 shadow-md text-center hover:shadow-lg transition-shadow reveal-scale stat-card">
+              <p class="font-serif text-2xl font-bold text-primary"><span class="counter" data-target="2000">0</span>+</p>
+              <p class="text-sm text-text-light mt-1">Довольных клиентов</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-md text-center hover:shadow-lg transition-shadow reveal-scale stat-card">
+              <p class="font-serif text-2xl font-bold text-primary"><span class="counter" data-target="12">0</span></p>
+              <p class="text-sm text-text-light mt-1">Лет практики</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-md text-center hover:shadow-lg transition-shadow reveal-scale stat-card">
+              <p class="font-serif text-2xl font-bold text-primary"><span class="counter" data-target="98">0</span>%</p>
+              <p class="text-sm text-text-light mt-1">Рекомендуют друзьям</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-md text-center hover:shadow-lg transition-shadow reveal-scale stat-card">
+              <p class="font-serif text-2xl font-bold text-primary"><span class="counter" data-target="15000">0</span>+</p>
+              <p class="text-sm text-text-light mt-1">Проведённых сессий</p>
+            </div>
+          </div>
+
+          <button onclick="openBooking()" class="btn-primary mt-8 bg-primary text-white px-8 py-3 rounded-full font-medium shadow-lg">
+            Начать свой путь к изменениям →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 lg:py-32 bg-white relative">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-shape w-96 h-96 bg-primary-light" style="bottom: -12rem; left: -12rem;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium text-sm uppercase tracking-wider">Услуги</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-text">
+          Выберите свой <span class="text-gradient">формат работы</span>
+        </h2>
+        <p class="text-text-light mt-4 max-w-2xl mx-auto">
+          Каждая программа адаптируется под ваш запрос. Запишитесь онлайн — выберите удобную дату и время за 30 секунд.
+        </p>
+      </div>
+
+      <!-- Services grid -->
+      <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <!-- Services will be rendered by JS -->
+      </div>
+
+      <!-- Quick booking CTA -->
+      <div class="text-center reveal">
+        <div class="bg-gradient-to-r from-primary/5 to-accent/5 rounded-3xl p-8 border border-primary/10">
+          <h3 class="font-serif text-2xl font-bold text-text mb-3">Не знаете, что выбрать?</h3>
+          <p class="text-text-light mb-6">Запишитесь на бесплатную 15-минутную диагностику — помогу определить оптимальный формат работы</p>
+          <button onclick="openBooking()" class="btn-primary bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-4 rounded-full font-semibold shadow-xl">
+            <i class="fas fa-phone mr-2"></i>
+            Записаться на диагностику
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REVIEWS SECTION ==================== -->
+  <section id="reviews" class="py-20 lg:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="bg-shape w-80 h-80 bg-accent" style="top: 5rem; right: 0;"></div>
+      <div class="bg-shape w-64 h-64 bg-primary-light" style="bottom: 5rem; left: 2.5rem;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium text-sm uppercase tracking-wider">Отзывы</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-text">
+          Реальные истории <span class="text-gradient">реальных людей</span>
+        </h2>
+        <p class="text-text-light mt-4 max-w-2xl mx-auto">
+          Каждый отзыв — это чья-то изменённая жизнь. Присоединяйтесь к тем, кто уже сделал первый шаг.
+        </p>
+      </div>
+
+      <!-- Reviews carousel -->
+      <div class="relative max-w-4xl mx-auto mb-16">
+        <div id="reviewContainer" class="review-card bg-white rounded-3xl p-8 md:p-12 shadow-xl">
+          <!-- Review content rendered by JS -->
+        </div>
+        <!-- Navigation dots -->
+        <div id="reviewDots" class="flex justify-center gap-2 mt-8">
+          <!-- Dots rendered by JS -->
+        </div>
+        <!-- Navigation arrows -->
+        <button onclick="prevReview()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-6 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextReview()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-6 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Results from A to Z -->
+      <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl reveal">
+        <h3 class="font-serif text-2xl font-bold text-text text-center mb-8">
+          Результаты от <span class="text-gradient">А до Я</span>
+        </h3>
+        <div id="resultsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-primary-dark text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-serif text-2xl font-bold mb-4">Елена Морозова</h3>
+          <p class="text-white/70 leading-relaxed">Клинический психолог, психотерапевт. Помогаю людям обрести гармонию и радость жизни.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Контакты</h4>
+          <div class="space-y-2 text-white/70">
+            <p><i class="fas fa-phone mr-2"></i> +7 (999) 123-45-67</p>
+            <p><i class="fas fa-envelope mr-2"></i> elena@psycholog.ru</p>
+            <p><i class="fas fa-map-marker-alt mr-2"></i> Москва, ул. Тверская, 15</p>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Социальные сети</h4>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors hover:-translate-y-1 transform duration-200"><i class="fab fa-telegram"></i></a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors hover:-translate-y-1 transform duration-200"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors hover:-translate-y-1 transform duration-200"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors hover:-translate-y-1 transform duration-200"><i class="fab fa-vk"></i></a>
+          </div>
+          <button onclick="openBooking()" class="mt-6 bg-white text-primary-dark px-6 py-2 rounded-full font-medium hover:shadow-lg transition-all hover:-translate-y-0.5 transform duration-200">
+            Записаться на приём
+          </button>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-8 pt-8 text-center text-white/50 text-sm">
+        <p>© 2024 Елена Морозова. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-[100] hidden">
+    <div class="modal-overlay absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeBooking()"></div>
+    <div class="relative flex items-center justify-center min-h-screen p-4">
+      <div class="modal-content bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto relative">
+        <!-- Success state -->
+        <div id="bookingSuccess" class="hidden p-8 text-center">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6" style="animation: scaleIn 0.5s ease 0.2s both;">
+            <i class="fas fa-check text-green-500 text-3xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-text mb-3">Вы записаны!</h3>
+          <p class="text-text-light">Мы свяжемся с вами в течение 30 минут для подтверждения записи. Ждём вас на сессии! 🎉</p>
+        </div>
+
+        <!-- Booking form -->
+        <div id="bookingForm" class="p-6 md:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-serif text-2xl font-bold text-text">Онлайн-запись</h3>
+            <button onclick="closeBooking()" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center hover:bg-primary/10 transition-colors">
+              <i class="fas fa-times text-text-light"></i>
+            </button>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="flex gap-2 mb-8">
+            <div id="progress1" class="progress-step h-1 flex-1 rounded-full bg-primary"></div>
+            <div id="progress2" class="progress-step h-1 flex-1 rounded-full bg-cream-dark"></div>
+            <div id="progress3" class="progress-step h-1 flex-1 rounded-full bg-cream-dark"></div>
+          </div>
+
+          <!-- Step 1: Choose service -->
+          <div id="step1">
+            <h4 class="font-medium text-text mb-4">Выберите услугу:</h4>
+            <div id="serviceOptions" class="space-y-3">
+              <!-- Rendered by JS -->
+            </div>
+            <button id="step1Next" onclick="goToStep(2)" disabled class="btn-primary w-full mt-6 bg-primary text-white py-3 rounded-full font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+              Далее — выбрать дату →
+            </button>
+          </div>
+
+          <!-- Step 2: Choose date & time -->
+          <div id="step2" class="hidden">
+            <h4 class="font-medium text-text mb-4">Выберите дату и время:</h4>
+            <div id="calendarContainer"></div>
+            <div id="timeSlotsContainer" class="hidden mt-6">
+              <p class="font-medium text-text mb-3">Доступное время:</p>
+              <div id="timeSlots" class="grid grid-cols-2 gap-2"></div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button onclick="goToStep(1)" class="flex-1 border-2 border-primary/20 text-primary py-3 rounded-full font-medium hover:bg-primary/5 transition-colors">← Назад</button>
+              <button id="step2Next" onclick="goToStep(3)" disabled class="flex-1 btn-primary bg-primary text-white py-3 rounded-full font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">Далее →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Contact info -->
+          <div id="step3" class="hidden">
+            <h4 class="font-medium text-text mb-4">Ваши контактные данные:</h4>
+            <div id="bookingSummary" class="bg-cream rounded-xl p-4 mb-6"></div>
+            <div class="space-y-4">
+              <div>
+                <label class="text-sm font-medium text-text mb-1 block">Ваше имя</label>
+                <input id="inputName" type="text" placeholder="Как к вам обращаться?" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark focus:border-primary focus:outline-none transition-colors" oninput="validateStep3()">
+              </div>
+              <div>
+                <label class="text-sm font-medium text-text mb-1 block">Телефон</label>
+                <input id="inputPhone" type="tel" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark focus:border-primary focus:outline-none transition-colors" oninput="validateStep3()">
+              </div>
+              <div>
+                <label class="text-sm font-medium text-text mb-1 block">Email (необязательно)</label>
+                <input id="inputEmail" type="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl border-2 border-cream-dark focus:border-primary focus:outline-none transition-colors">
+              </div>
+            </div>
+            <div class="flex gap-3 mt-6">
+              <button onclick="goToStep(2)" class="flex-1 border-2 border-primary/20 text-primary py-3 rounded-full font-medium hover:bg-primary/5 transition-colors">← Назад</button>
+              <button id="step3Submit" onclick="submitBooking()" disabled class="flex-1 btn-primary bg-primary text-white py-3 rounded-full font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">✓ Подтвердить запись</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING CTA ==================== -->
+  <div class="fixed bottom-6 right-6 z-50" style="animation: fadeInUp 0.8s ease 2s both;">
+    <button onclick="openBooking()" class="w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center animate-pulse-glow hover:scale-110 transition-transform">
+      <i class="fas fa-calendar-plus text-xl"></i>
+    </button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ===== DATA =====
+    const services = [
+      { id: 1, title: 'Индивидуальная консультация', duration: '60 минут', price: '5 000 ₽', description: 'Персональная работа с вашим запросом в безопасном пространстве. Разберём корни проблемы и найдём путь к решению.', icon: '🧠', popular: true },
+      { id: 2, title: 'Семейная терапия', duration: '90 минут', price: '8 000 ₽', description: 'Восстановление гармонии в отношениях. Научитесь слышать друг друга и строить крепкую связь.', icon: '💑', popular: false },
+      { id: 3, title: 'Работа с тревогой', duration: '60 минут', price: '5 500 ₽', description: 'Программа из 8 сессий для освобождения от тревожных мыслей и панических атак. Верните себе спокойствие.', icon: '🌿', popular: false },
+      { id: 4, title: 'Коучинг-сессия', duration: '45 минут', price: '4 000 ₽', description: 'Определите свои истинные цели и создайте стратегию их достижения. Раскройте свой потенциал на 100%.', icon: '🎯', popular: false },
+      { id: 5, title: 'Групповая терапия', duration: '120 минут', price: '3 000 ₽', description: 'Поддержка единомышленников в безопасной группе. Сила сообщества в преодолении трудностей.', icon: '🤝', popular: false },
+    ];
+
+    const reviews = [
+      { name: 'Анна К.', age: 32, text: 'После 3 месяцев работы с Еленой я наконец-то перестала просыпаться с комом в горле. Тревога, которая мучила меня 5 лет, ушла. Я снова чувствую вкус жизни.', result: 'Избавление от тревожного расстройства за 12 сессий', avatar: 'А' },
+      { name: 'Михаил Д.', age: 41, text: 'Мы с женой были на грани развода. Елена помогла нам услышать друг друга. Сейчас наши отношения крепче, чем когда-либо. Спасибо за нашу спасённую семью!', result: 'Сохранение семьи и восстановление доверия', avatar: 'М' },
+      { name: 'Ольга С.', age: 28, text: 'Я пришла с полным выгоранием и ощущением бессмысленности жизни. За 2 месяца работы нашла своё призвание и сменила профессию. Теперь каждое утро с радостью!', result: 'Выход из выгорания и смена карьерного пути', avatar: 'О' },
+      { name: 'Дмитрий В.', age: 35, text: 'Панические атаки не давали мне жить нормально 3 года. Елена дала мне инструменты, которые работают. Прошёл год — ни одного приступа.', result: 'Полное избавление от панических атак', avatar: 'Д' },
+      { name: 'Екатерина Л.', age: 45, text: 'После потери близкого человека я не могла справиться с горем. Елена помогла мне прожить этот процесс и снова найти радость. Бесконечно благодарна.', result: 'Преодоление утраты и возвращение к полноценной жизни', avatar: 'Е' },
+      { name: 'Сергей Н.', age: 38, text: 'Я скептически относился к психологии, но жена уговорила. Результат превзошёл ожидания — наладил отношения с детьми, стал спокойнее, продуктивнее на работе.', result: 'Улучшение всех сфер жизни за 2 месяца', avatar: 'С' },
+    ];
+
+    const resultsAZ = [
+      { letter: 'А', text: 'Антистресс-программа' }, { letter: 'Б', text: 'Борьба с выгоранием' },
+      { letter: 'В', text: 'Восстановление самооценки' }, { letter: 'Г', text: 'Гармония в отношениях' },
+      { letter: 'Д', text: 'Достижение целей' }, { letter: 'Е', text: 'Естественная радость жизни' },
+      { letter: 'Ж', text: 'Жизнь без тревоги' }, { letter: 'З', text: 'Здоровые привычки мышления' },
+      { letter: 'И', text: 'Исцеление от травм' }, { letter: 'К', text: 'Крепкие отношения' },
+      { letter: 'Л', text: 'Личностный рост' }, { letter: 'М', text: 'Мотивация и энергия' },
+      { letter: 'Н', text: 'Новое качество жизни' }, { letter: 'О', text: 'Осознанность каждый день' },
+      { letter: 'П', text: 'Преодоление страхов' }, { letter: 'Р', text: 'Раскрытие потенциала' },
+      { letter: 'С', text: 'Спокойствие и уверенность' }, { letter: 'Т', text: 'Трансформация мышления' },
+      { letter: 'У', text: 'Управление эмоциями' }, { letter: 'Ф', text: 'Формирование новых паттернов' },
+      { letter: 'Х', text: 'Хорошее самочувствие' }, { letter: 'Ц', text: 'Целостность личности' },
+      { letter: 'Ч', text: 'Чёткость мышления' }, { letter: 'Ш', text: 'Широкий взгляд на жизнь' },
+      { letter: 'Э', text: 'Эмоциональный интеллект' }, { letter: 'Я', text: 'Яркая жизнь каждый день' },
+    ];
+
+    // ===== STATE =====
+    let currentReview = 0;
+    let reviewInterval;
+    let selectedService = null;
+    let selectedDate = null;
+    let selectedTime = null;
+    let currentMonth = new Date();
+    let bookingStep = 1;
+
+    // ===== NAVIGATION =====
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      menu.classList.toggle('open');
+      icon.className = menu.classList.contains('open') ? 'fas fa-times text-xl' : 'fas fa-bars text-xl';
+    }
+
+    // ===== RENDER SERVICES =====
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = services.map((s, i) => `
+        <div class="service-card relative bg-cream rounded-3xl p-6 cursor-pointer shadow-md border-2 border-transparent hover:border-primary/30 ${s.popular ? 'ring-2 ring-primary ring-offset-2' : ''}"
+             onclick="selectServiceAndOpen(${s.id})" style="animation: fadeInUp 0.6s ease ${i * 0.1}s both;">
+          ${s.popular ? '<div class="absolute -top-3 left-6 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Популярное</div>' : ''}
+          <div class="text-4xl mb-4">${s.icon}</div>
+          <h3 class="font-serif text-xl font-bold text-text mb-2">${s.title}</h3>
+          <p class="text-text-light text-sm mb-4 leading-relaxed">${s.description}</p>
+          <div class="flex items-center justify-between pt-4 border-t border-primary/10">
+            <div>
+              <span class="text-primary font-bold text-lg">${s.price}</span>
+              <span class="text-text-light text-sm ml-2">/ ${s.duration}</span>
+            </div>
+            <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+              <i class="fas fa-arrow-right text-primary text-sm"></i>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== RENDER REVIEWS =====
+    function renderReview() {
+      const r = reviews[currentReview];
+      const container = document.getElementById('reviewContainer');
+      container.style.opacity = '0';
+      container.style.transform = 'translateX(30px)';
+
+      setTimeout(() => {
+        container.innerHTML = `
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white text-xl font-serif font-bold">${r.avatar}</div>
+            <div>
+              <h4 class="font-bold text-text">${r.name}, ${r.age} лет</h4>
+              <div class="flex items-center gap-1">
+                ${'<i class="fas fa-star text-amber-400 text-sm"></i>'.repeat(5)}
+              </div>
+            </div>
+          </div>
+          <p class="text-text-light text-lg leading-relaxed mb-6 italic">«${r.text}»</p>
+          <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-trophy text-green-600"></i>
+              <span class="font-medium text-green-800">Результат:</span>
+            </div>
+            <p class="text-green-700 mt-1">${r.result}</p>
+          </div>
+        `;
+        container.style.transition = 'all 0.5s ease';
+        container.style.opacity = '1';
+        container.style.transform = 'translateX(0)';
+      }, 200);
+
+      renderReviewDots();
+    }
+
+    function renderReviewDots() {
+      const dots = document.getElementById('reviewDots');
+      dots.innerHTML = reviews.map((_, i) => `
+        <button onclick="goToReview(${i})" class="h-3 rounded-full transition-all duration-300 ${i === currentReview ? 'bg-primary w-8' : 'bg-primary/30 w-3 hover:bg-primary/50'}"></button>
+      `).join('');
+    }
+
+    function nextReview() {
+      currentReview = (currentReview + 1) % reviews.length;
+      renderReview();
+      resetReviewInterval();
+    }
+
+    function prevReview() {
+      currentReview = (currentReview - 1 + reviews.length) % reviews.length;
+      renderReview();
+      resetReviewInterval();
+    }
+
+    function goToReview(i) {
+      currentReview = i;
+      renderReview();
+      resetReviewInterval();
+    }
+
+    function resetReviewInterval() {
+      clearInterval(reviewInterval);
+      reviewInterval = setInterval(nextReview, 5000);
+    }
+
+    // ===== RENDER RESULTS A-Z =====
+    function renderResultsAZ() {
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = resultsAZ.map((item, i) => `
+        <div class="letter-item flex items-center gap-3 p-3 rounded-xl cursor-default" style="animation: scaleIn 0.4s ease ${i * 0.03}s both;">
+          <span class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0">${item.letter}</span>
+          <span class="text-text-light text-sm">${item.text}</span>
+        </div>
+      `).join('');
+    }
+
+    // ===== BOOKING MODAL =====
+    function openBooking() {
+      document.getElementById('bookingModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      goToStep(1);
+    }
+
+    function closeBooking() {
+      document.getElementById('bookingModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      resetBooking();
+    }
+
+    function selectServiceAndOpen(id) {
+      selectedService = services.find(s => s.id === id);
+      openBooking();
+      renderServiceOptions();
+      updateStep1Button();
+    }
+
+    function resetBooking() {
+      bookingStep = 1;
+      selectedService = null;
+      selectedDate = null;
+      selectedTime = null;
+      document.getElementById('bookingSuccess').classList.add('hidden');
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('inputName').value = '';
+      document.getElementById('inputPhone').value = '';
+      document.getElementById('inputEmail').value = '';
+    }
+
+    function goToStep(step) {
+      bookingStep = step;
+      document.getElementById('step1').classList.toggle('hidden', step !== 1);
+      document.getElementById('step2').classList.toggle('hidden', step !== 2);
+      document.getElementById('step3').classList.toggle('hidden', step !== 3);
+
+      // Progress
+      document.getElementById('progress1').className = `progress-step h-1 flex-1 rounded-full ${step >= 1 ? 'bg-primary' : 'bg-cream-dark'}`;
+      document.getElementById('progress2').className = `progress-step h-1 flex-1 rounded-full ${step >= 2 ? 'bg-primary' : 'bg-cream-dark'}`;
+      document.getElementById('progress3').className = `progress-step h-1 flex-1 rounded-full ${step >= 3 ? 'bg-primary' : 'bg-cream-dark'}`;
+
+      if (step === 1) renderServiceOptions();
+      if (step === 2) renderCalendar();
+      if (step === 3) renderBookingSummary();
+    }
+
+    function renderServiceOptions() {
+      const container = document.getElementById('serviceOptions');
+      container.innerHTML = services.map(s => `
+        <button onclick="selectService(${s.id})" class="w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${selectedService?.id === s.id ? 'border-primary bg-primary/5' : 'border-cream-dark hover:border-primary/30'}">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${s.icon}</span>
+            <div class="flex-1">
+              <p class="font-medium text-text">${s.title}</p>
+              <p class="text-sm text-text-light">${s.duration} • ${s.price}</p>
+            </div>
+            ${selectedService?.id === s.id ? '<i class="fas fa-check-circle text-primary"></i>' : ''}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectService(id) {
+      selectedService = services.find(s => s.id === id);
+      renderServiceOptions();
+      updateStep1Button();
+    }
+
+    function updateStep1Button() {
+      document.getElementById('step1Next').disabled = !selectedService;
+    }
+
+    // ===== CALENDAR =====
+    function renderCalendar() {
+      const container = document.getElementById('calendarContainer');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDay = new Date(year, month, 1).getDay();
+      const adjustedFirst = firstDay === 0 ? 6 : firstDay - 1;
+
+      const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+      const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+      let daysHtml = '';
+      for (let i = 0; i < adjustedFirst; i++) daysHtml += '<div></div>';
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const isPast = date < today;
+        const isSunday = date.getDay() === 0;
+        const isDisabled = isPast || isSunday;
+        const isSelected = selectedDate && date.toDateString() === selectedDate.toDateString();
+
+        daysHtml += `
+          <button ${isDisabled ? 'disabled' : `onclick="selectDate(${year}, ${month}, ${day})"`}
+            class="calendar-day w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium mx-auto
+            ${isDisabled ? 'disabled' : 'cursor-pointer'}
+            ${isSelected ? 'selected' : ''}
+            ${!isDisabled && !isSelected ? 'bg-white shadow-sm' : ''}">
+            ${day}
+          </button>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="prevMonth()" class="p-2 rounded-full hover:bg-cream transition-colors">
+              <i class="fas fa-chevron-left text-primary"></i>
+            </button>
+            <h4 class="font-serif text-lg font-semibold text-text">${monthNames[month]} ${year}</h4>
+            <button onclick="nextMonth()" class="p-2 rounded-full hover:bg-cream transition-colors">
+              <i class="fas fa-chevron-right text-primary"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 mb-2">
+            ${dayNames.map(d => `<div class="text-center text-xs font-medium text-text-light py-1">${d}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-7 gap-1">${daysHtml}</div>
+        </div>
+      `;
+
+      if (selectedDate) renderTimeSlots();
+    }
+
+    function prevMonth() {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1);
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1);
+      renderCalendar();
+    }
+
+    function selectDate(year, month, day) {
+      selectedDate = new Date(year, month, day);
+      selectedTime = null;
+      renderCalendar();
+      renderTimeSlots();
+      updateStep2Button();
+    }
+
+    function renderTimeSlots() {
+      const container = document.getElementById('timeSlotsContainer');
+      const slotsDiv = document.getElementById('timeSlots');
+      container.classList.remove('hidden');
+
+      const slots = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+      slotsDiv.innerHTML = slots.map(slot => `
+        <button onclick="selectTime('${slot}')" class="time-slot py-2 px-4 rounded-lg text-sm font-medium ${selectedTime === slot ? 'selected' : 'bg-white text-text shadow-sm hover:bg-primary-light hover:text-white'}">
+          ${slot}
+        </button>
+      `).join('');
+    }
+
+    function selectTime(time) {
+      selectedTime = time;
+      renderTimeSlots();
+      updateStep2Button();
+    }
+
+    function updateStep2Button() {
+      document.getElementById('step2Next').disabled = !(selectedDate && selectedTime);
+    }
+
+    // ===== STEP 3 =====
+    function renderBookingSummary() {
+      const summary = document.getElementById('bookingSummary');
+      const dateStr = selectedDate ? selectedDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      summary.innerHTML = `
+        <div class="flex items-center gap-2 text-sm text-text-light">
+          <span class="text-xl">${selectedService?.icon || ''}</span>
+          <span>${selectedService?.title || ''}</span>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-text-light mt-2">
+          <i class="fas fa-calendar text-primary"></i>
+          <span>${dateStr}</span>
+          <span class="text-primary font-medium">в ${selectedTime || ''}</span>
+        </div>
+      `;
+    }
+
+    function validateStep3() {
+      const name = document.getElementById('inputName').value.trim();
+      const phone = document.getElementById('inputPhone').value.trim();
+      document.getElementById('step3Submit').disabled = !(name && phone);
+    }
+
+    function submitBooking() {
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+
+      setTimeout(() => {
+        closeBooking();
+      }, 3000);
+    }
+
+    // ===== SCROLL ANIMATIONS =====
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // ===== COUNTER ANIMATION =====
+    function initCounters() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.target);
+            let current = 0;
+            const increment = target / 120;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                current = target;
+                clearInterval(timer);
+              }
+              el.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+    }
+
+    // ===== PARALLAX =====
+    function initParallax() {
+      window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.getElementById('heroContent');
+        if (hero && scrolled < window.innerHeight) {
+          hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+          hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.8;
+        }
+      });
+    }
+
+    // ===== NAVBAR SCROLL EFFECT =====
+    function initNavbar() {
+      window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+          navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+        } else {
+          navbar.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      renderReview();
+      renderResultsAZ();
+      reviewInterval = setInterval(nextReview, 5000);
+
+      // Delay to let DOM render before observing
+      setTimeout(() => {
+        initScrollAnimations();
+        initCounters();
+      }, 100);
+
+      initParallax();
+      initNavbar();
+    });
+  </script>
+</body>
 </html>
